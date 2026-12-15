@@ -10,9 +10,7 @@ Welcome to **`neurosymbolic-ai`** — the open engineering hub for **Neuro-Symbo
 
 Pure Large Language Models (LLMs) are statistical next-token predictors, not formal logic engines: scaling to `70B+` parameters does not eliminate cutoff drift, arithmetic hallucinations, skipped policy preconditions, or tool-calling loops. **Neuro-symbolic AI separates neural perception from deterministic CPU logic** — pairing compact neural models (`800M–32B` LLMs & `INT8` ONNX encoders) that turn messy text, PDFs, audio, and images into typed symbols with formal symbolic solvers (`Datalog`, `ASP`, `SMT`, `OWL 2`, `SHACL`, `AGM` belief revision) that verify every rule before an answer or tool call executes.
 
-```math
-\text{Raw Inputs} \xrightarrow{\text{1. Symbolizers}} \text{Typed JSON-LD / RDF} \xrightarrow{\text{2. Ontologies / SHACL}} \text{Grounded Facts} \xrightarrow{\text{3. Symbolic Engines}} \text{Verified Actions}
-```
+> **Pipeline:** `Raw Text / PDFs / Audio / SQL` ──(**1. Symbolizers**)──▶ `Typed JSON-LD & RDF` ──(**2. Ontologies & SHACL**)──▶ `Grounded Facts` ──(**3. Symbolic Engines & Airlocks**)──▶ `Verified Proofs & Safe Actions`
 
 ---
 
