@@ -21,29 +21,29 @@ Every repository in this organization covers one distinct layer of a production 
 ```mermaid
 flowchart LR
     subgraph Input["Unstructured Inputs"]
-        RAW["Text · PDFs · Tables<br/>Audio · Images · Live SQL"]
+        RAW["Text, PDFs, Tables, Audio, Images & Live SQL"]
     end
 
     subgraph Stack["neurosymbolic-ai Open Engineering Stack"]
-        SYM["1. symbolizers<br/>27 Grounding Models & INT8 ONNX"]
-        ONT["2. ontologies-and-schemas<br/>43 Standards · Wikidata · SHACL"]
-        ENG["3. symbolic-ai-engines<br/>57 Solvers · Datalog · SMT · ASP"]
-        FRM["4. frameworks-and-architectures<br/>26 Hybrid SDKs & JVM Stacks"]
-        SEC["5. mcp-and-agent-security<br/>29 MCP Scanners & Pre-Exec Airlocks"]
-        BEN["6. reasoning-datasets-and-benchmarks<br/>30 Suites Where Pure LLMs Break"]
+        SYM["1. symbolizers (27 Grounding Models & INT8 ONNX)"]
+        ONT["2. ontologies-and-schemas (43 Standards, Wikidata & SHACL)"]
+        ENG["3. symbolic-ai-engines (57 Solvers: Datalog, SMT, ASP)"]
+        FRM["4. frameworks-and-architectures (26 Hybrid SDKs & JVM Stacks)"]
+        SEC["5. mcp-and-agent-security (29 MCP Scanners & Airlocks)"]
+        BEN["6. reasoning-datasets-and-benchmarks (30 Verification Suites)"]
     end
 
     subgraph Packs["Executable Domain Logic"]
-        OMR["7. open-medical-reasoning<br/>Declarative .ypipe Clinical Studies"]
+        OMR["7. open-medical-reasoning (.ypipe Clinical Studies)"]
     end
 
     subgraph Runtime["100% Local & On-Premise Runtime"]
-        YP["YPipe 2.0 · ypipe Manifold Engine<br/>800M–32B Local Models + MCP Server"]
+        YP["YPipe 2.0 - ypipe Manifold Engine (800M-32B + MCP Server)"]
     end
 
     RAW --> SYM --> ONT --> ENG --> FRM --> SEC
-    BEN -. "Evaluates & Verifies" .-> ENG
-    BEN -. "Evaluates & Verifies" .-> FRM
+    BEN -.->|"Evaluates & Verifies"| ENG
+    BEN -.->|"Evaluates & Verifies"| FRM
     ONT --> OMR
     ENG --> OMR
     OMR ==> YP

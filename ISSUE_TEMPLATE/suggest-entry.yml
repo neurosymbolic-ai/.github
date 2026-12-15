@@ -1,0 +1,49 @@
+name: Suggest a New Entry or Correction
+description: Propose a new symbolizer, ontology, symbolic engine, framework, benchmark, MCP security tool, or factual update.
+title: "[Entry]: "
+labels: ["enhancement", "catalog-update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep the **neurosymbolic-ai** open engineering directories accurate and up to date!
+  - type: dropdown
+    id: category
+    attributes:
+      label: Target Directory / Category
+      options:
+        - Symbolizer (neurosymbolic-ai/symbolizers)
+        - Ontology / Schema / Knowledge Graph (neurosymbolic-ai/ontologies-and-schemas)
+        - Symbolic AI Engine / Solver (neurosymbolic-ai/symbolic-ai-engines)
+        - Hybrid Framework / Architecture (neurosymbolic-ai/frameworks-and-architectures)
+        - MCP & Agent Security Tool (neurosymbolic-ai/mcp-and-agent-security)
+        - Reasoning Dataset / Benchmark (neurosymbolic-ai/reasoning-datasets-and-benchmarks)
+        - Clinical KnowledgeModule / Correction (neurosymbolic-ai/open-medical-reasoning)
+    validations:
+      required: true
+  - type: input
+    id: project_name
+    attributes:
+      label: Project / Standard / Paper Name
+      placeholder: "e.g., Soufflé, GLiNER2, W3C SHACL, FOLIO"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Canonical Repository, Specification, or Paper URL
+      placeholder: "https://github.com/... or https://arxiv.org/abs/..."
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: SPDX License (if applicable)
+      placeholder: "e.g., Apache-2.0, MIT, CC-BY-4.0"
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Technical Summary & Why It Belongs Here
+      description: Briefly describe its formal mechanism, deterministic guarantee, hardware/runtime profile, or the factual correction needed.
+    validations:
+      required: true
