@@ -10,7 +10,7 @@ Welcome to **`neurosymbolic-ai`** — the open engineering hub for **Neuro-Symbo
 
 Pure Large Language Models (LLMs) are statistical next-token predictors, not formal logic engines: scaling to `70B+` parameters does not eliminate cutoff drift, arithmetic hallucinations, skipped policy preconditions, or tool-calling loops. **Neuro-symbolic AI separates neural perception from deterministic CPU logic** — pairing compact neural models (`800M–32B` LLMs & `INT8` ONNX encoders) that turn messy text, PDFs, audio, and images into typed symbols with formal symbolic solvers (`Datalog`, `ASP`, `SMT`, `OWL 2`, `SHACL`, `AGM` belief revision) that verify every rule before an answer or tool call executes.
 
-$$\text{Raw Text / PDFs / Audio / SQL} \;\xrightarrow{\textbf{1. Symbolizers}}\; \text{Typed JSON-LD \& RDF} \;\xrightarrow{\textbf{2. Ontologies \& Schemas}}\; \text{Grounded Facts} \;\xrightarrow{\textbf{3. Symbolic Engines \& Airlocks}}\; \text{Verified Proofs \& Safe Actions}$$
+$$\text{Raw Text / PDFs / Audio / SQL} \;\xrightarrow{\textbf{1. Symbolizers}}\; \text{Typed JSON-LD and RDF} \;\xrightarrow{\textbf{2. Ontologies and Schemas}}\; \text{Grounded Facts} \;\xrightarrow{\textbf{3. Symbolic Engines and Airlocks}}\; \text{Verified Proofs and Safe Actions}$$
 
 ---
 
@@ -19,35 +19,28 @@ $$\text{Raw Text / PDFs / Audio / SQL} \;\xrightarrow{\textbf{1. Symbolizers}}\;
 Every repository in this organization covers one distinct layer of a production neuro-symbolic system — from raw document grounding all the way to executable clinical studies and local execution in **[YPipe](https://ypipe.com)**:
 
 ```mermaid
-flowchart LR
-    subgraph Input["Unstructured Inputs"]
-        RAW["Text · PDFs · Tables<br/>Audio · Images · Live SQL"]
-    end
+flowchart TD
+    RAW["Unstructured Inputs: Text · PDFs · Tables · Audio · Images · Live SQL"]
 
     subgraph Stack["neurosymbolic-ai Open Engineering Stack"]
+        direction LR
         SYM["1. symbolizers<br/>27 Grounding Models & INT8 ONNX"]
         ONT["2. ontologies-and-schemas<br/>43 Standards · Wikidata · SHACL"]
         ENG["3. symbolic-ai-engines<br/>57 Solvers · Datalog · SMT · ASP"]
         FRM["4. frameworks-and-architectures<br/>26 Hybrid SDKs & JVM Stacks"]
-        SEC["5. mcp-and-agent-security<br/>29 MCP Scanners & Pre-Exec Airlocks"]
-        BEN["6. reasoning-datasets-and-benchmarks<br/>30 Suites Where Pure LLMs Break"]
+        SEC["5. mcp-and-agent-security<br/>29 MCP Scanners & Airlocks"]
+        SYM --> ONT --> ENG --> FRM --> SEC
     end
 
-    subgraph Packs["Executable Domain Logic"]
-        OMR["7. open-medical-reasoning<br/>Declarative .ypipe Clinical Studies"]
-    end
+    BEN["6. reasoning-datasets-and-benchmarks<br/>30 Verification Suites Where Pure LLMs Break"]
+    OMR["7. open-medical-reasoning<br/>Executable .ypipe Clinical Studies (CC-BY-4.0)"]
+    YP["100% Local & On-Premise Runtime: YPipe 2.0 · ypipe Manifold Engine (800M–32B + MCP Server)"]
 
-    subgraph Runtime["100% Local & On-Premise Runtime"]
-        YP["YPipe 2.0 · ypipe Manifold Engine<br/>800M–32B Local Models + MCP Server"]
-    end
-
-    RAW --> SYM --> ONT --> ENG --> FRM --> SEC
+    RAW --> SYM
     BEN -. "Evaluates & Verifies" .-> ENG
     BEN -. "Evaluates & Verifies" .-> FRM
-    ONT --> OMR
-    ENG --> OMR
-    OMR ==> YP
-    SEC ==> YP
+    ONT & ENG --> OMR
+    SEC & OMR ==> YP
 ```
 
 ### Complete Repository Directory
